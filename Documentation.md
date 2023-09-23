@@ -107,9 +107,18 @@ __Binning-based__:
 
 # Installation
 
-Currently (and temporarily), Geomosaic can be installed through an environment conda file. In future releases it should be possible to install it via bioconda.
+## Step 1
+Clone the repository
+```
+git clone https://github.com/giovannellilab/GeoMosaic.git
 
-It is recommended to use mamba instead of conda (it is much faster!).
+cd GeoMosaic
+```
+
+## Step 2
+Install packages and modules
+
+It is recommended to use mamba instead of conda (much faster!).
 ```
 conda env create -f geomosaic_env.yaml
 ```
@@ -122,6 +131,17 @@ or
 mamba env create -f geomosaic_env.yaml
 ```
 
+Now the geomosaic environment can be activated
+```
+conda activate geomosaic
+```
+
+## Step 3
+Install the geomosaic package in the python environment
+
+```
+pip install .
+```
 
 # Commands
 
