@@ -531,7 +531,7 @@ This command has two required arguments:
 
 ### Example usage `geomosaic unit`
 ```
-geomosaic unit -s gmsetup.yaml -m assembly
+geomosaic unit -s gmsetup_exp2023.yaml -m assembly
 ```
 After executing this command, geomosaic will ask you for the desired package and then for the dependencies that have been run (which is not executed)
 ```
