@@ -288,23 +288,46 @@ geomosaic workflow -h
 ```
 
 ```
-usage: geomosaic workflow -s SETUP_FILE [-p] [-h]
+usage: geomosaic workflow -s SETUP_FILE [-p] [-m MODULE] [-h]
 
 Required Arguments:
   -s SETUP_FILE, --setup_file SETUP_FILE
                         Geomosaic setup file created from the 'geomosaic setup ...' command.
 
 Optional Arguments:
-  -p, --pipeline        Default pipeline of Geomosaic executed. (default: False)
+  -p, --pipeline        Execute the default pipeline of geomosaic.
+  -m MODULE, --module_start MODULE
+                        Module where to start creating the workflow (Default: pre_processing)
+
+Available Modules:
+  
+  - pre_processing - Module: Pre processing with quality check
+  - func_classification_rb - Module: Functional classification [Read-based]
+  - tax_classification_rb - Module: Taxonomic classification [Read-based]
+  - assembly - Module: Assembly
+  - assembly_qc - Module: Assembly evaluation with metrics
+  - binning - Module: Binning
+  - binning_derep - Module: Binning Deeplication
+  - binning_qa - Module: Binning Quality Evaluation
+  - assembly_qc_readmapping - Module: Assembly evaluation by read mapping
+  - gene_coverage - Module: tracking coverage for genes of interest through HMM models
+  - orf_prediction - Module: perform ORF prediction
+  - domain_annotation - Module: Domain annotation on Assembly
+  - mags_retrieval - Module: get MAGs based on Contamination and Completeness threshold
+  - mags_func_annotation - Module: Perform annotation of filtered MAGs
+  - mags_tax_annotation - Module: Perform taxonomic annotation of filtered MAGs
+  - mags_orf_prediction - Module: perform ORF prediction for each retrieved MAG
+  - mags_domain_annotation - Module: perform domain-based annotation for each retrieved MAG
 
 Help Arguments:
-  -h, --help            Show this help message and exit
+  -h, --help            show this help message and exit
 ```
 
 This command has both a required and an optional argument:
 
 - (`-s`) (REQUIRED) Specifiy the name of the Geomosaic config file, obtained with the `setup` command.
 - (`-p`) (OPTIONAL) With this flag, a default pipeline can be executed (... work in progress). In this case, the `workflow` command does not lallow the user to choose the modules and the corresponding packages, and it rathers runs a built-in workflow.
+- (`-m`) (OPTIONAL) Module where to start creating the workflow (Default: pre_processing)
 
 ### Example usage `geomosaic workflow`
 
@@ -461,9 +484,7 @@ In the last step, Geomosaic generates three files in its working directory:
 
 
 ## `geomosaic unit`
-___`This section is still in progress and under optimization process`___
-
->It allows to choose and run just one module to execute an alternative package for that module. The command creates additional Snakefile and config file for the chosen modules in the geomosaic directory.
+It allows to choose and run just one module to execute an alternative package for that module. The command creates additional Snakefile and config file for the chosen modules in the geomosaic directory.
 
 
 # Run the GeoMosaic created pipeline
