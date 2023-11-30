@@ -13,6 +13,7 @@ __GEOMOSAIC__ is a flexible metagenomic pipeline combining biological and geoche
     - [`geomosaic workflow`](#geomosaic-workflow)
         - [`Example usage`](#example-usage-geomosaic-workflow)
     - [`geomosaic unit`](#geomosaic-unit)
+        - [`Example usage`](#example-usage-geomosaic-unit)
 5. [Run the GeoMosaic created pipeline](#run-the-geomosaic-created-pipeline)
 
 
