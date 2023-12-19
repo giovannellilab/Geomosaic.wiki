@@ -95,7 +95,7 @@ __Binning-based__:
 - MAGs ORF prediction
     - Prodigal
 - MAGs Domain annotation
-    - reCOGnizer (Coming soon)
+    - reCOGnizer
 
 
 #### Modules that still have to be integrated 
