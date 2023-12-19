@@ -132,6 +132,8 @@ git clone https://github.com/giovannellilab/Geomosaic.git
 cd Geomosaic
 ```
 
+All these steps must be performed inside the folder of the cloned github repository.
+
 ## Step 2
 Install packages and modules
 
@@ -169,8 +171,8 @@ Geomosaic pipeline has three main commands:
     - It allows the user to choose the modules and the relative packages to be used. Based on these choices, the command generates a Snakefile with the selected modules, a config file for snakemake, and a graph image to show the created workflow; the mentoned files are created in the Geomosaic directory.
 - _unit_
     - It enables the selection of a module the user wants to execute with an alternative package. The command generates another Snakefile and a config file with the chosen module, both in the Geomosaic directory.
-- _envinstall_
-    - It will install the requires conda environments of your workflow/unit.
+- _prerun_
+    - This command allows you to install the required conda environments of your workflow/unit and (OPTIONAL) to create required scripts to execute Geomosaic on a cluster using SLURM
 
 ```
 $ geomosaic --help
@@ -206,8 +208,9 @@ geomosaic setup --help
 ```
 
 ``` 
-usage: geomosaic setup -d DIRECTORY -t SAMPLE_TABLE [-s SETUP_FILE] [-f {tsv,csv,excel}] [-w WORKING_DIR] [-n PROJECT_NAME] [--skip_wdir_checks] [--nocopy]
-                       [-h]
+usage: geomosaic setup -d DIRECTORY -t SAMPLE_TABLE [-s SETUP_FILE] [-f {tsv,csv,excel}] [-w WORKING_DIR] [-n PROJECT_NAME] [--skip_wdir_checks] [--nocopy] [-h]
+
+It creates the geomosaic working directory and the relative samples folders based on the provided sample table
 
 Required Arguments:
   -d DIRECTORY, --directory DIRECTORY
@@ -217,18 +220,16 @@ Required Arguments:
 
 Optional Arguments:
   -s SETUP_FILE, --setup_file SETUP_FILE
-                        Output name for the geomosaic setup file (yaml extension). This file is necessary for the < geomosaic workflow > command. (default:
-                        gmsetup.yaml)
+                        Output name for the geomosaic setup file (yaml extension). This file is necessary for the < geomosaic workflow > command. (default: gmsetup.yaml)
   -f {tsv,csv,excel}, --format_table {tsv,csv,excel}
                         Format of the provided table. Allowed: tsv, csv, excel (default: tsv)
   -w WORKING_DIR, --working_dir WORKING_DIR
-                        Path where geomosaic can create its working directory.  Default: './geomosaic' . (default: geomosaic)
+                        Path where geomosaic can create its working directory. Default: './geomosaic' (default: geomosaic)
   -n PROJECT_NAME, --project_name PROJECT_NAME
                         Name of the project (no-space) (default: Geomosaic_Workflow)
   --skip_wdir_checks
-  --nocopy              Suggested flag if the provided raw reads directory is an already backup of the original files. In this case, geomosaic will create
-                        only symbolic link of raw reads to its working directory. Note: This flag cannot be used if there are multiple files for each R1 and
-                        R2 sample reads, as geomosaic will 'cat' them to a single file. (default: False)
+  --nocopy              Suggested flag if the provided raw reads directory is an already backup of the original files. In this case, geomosaic will create only symbolic link of raw reads to its working
+                        directory. Note: This flag cannot be used if there are multiple files for each R1 and R2 sample reads, as geomosaic will 'cat' them to a single file. (default: False)
 
 Help Arguments:
   -h, --help            show this help message and exit
@@ -268,12 +269,21 @@ Help Arguments:
 The `setup` command has various optional arguments:
 - __OPTIONAL__
     - (`-s`) The output name for the setup file of Geomosaic. Default: `gmsetup.yaml` (in the current directory).
+    - (`-f`) With this option you can specify the format separated value of the table provided with the flag `-t`.
     - (`-w`) Path to create the working directory in. Default: `geomosaic` folder created in the current directory.
     - (`-n`) A project name can be specified with this parameter. It is recommended to use a name without any space.
     - (`--skip_wdir_checks`)  ...implementation is still under evaluation
     - (`--nocopy`) This parameter can be useful if the directory specified in the argument `-d` already contains a backup of the original files.
 
         __`NOTE 3: --nocopy parameter not allowed in NOTE 2 scenario`__: due to the need to `cat` all sample sequencing reads in one file, the `--nocopy` parameter is not allowed as it creates a symbolic link of the original sequencing file to the Geomosaic working directory. Indeed, `--nocopy` parameter can be used when there is a couple of file (R1 and R2) per sample.
+
+
+### What to expect from this command
+After completing this command you should see:
+- the working directory for geomosaic (eventually provided with the option `-w`) 
+    - and inside a directory for each one of your unique samples name containing two files: 
+        - `R1.fastq.gz`
+        - `R2.fastq.gz`
 
 
 ### Example usage `geomosaic setup`
