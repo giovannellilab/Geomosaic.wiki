@@ -19,7 +19,6 @@ __GEOMOSAIC__ is a flexible metagenomic pipeline combining biological and geoche
         - [Example usage with GNU Parallel Available](#example-usage-geomosaic-prerun-gnu-parallel-available)
     - [`geomosaic gather`](#geomosaic-gather)
         - [Example usage](#example-usage-geomosaic-gather)
-5. [Run the Geomosaic created pipeline](#run-the-geomosaic-created-pipeline)
 
 
 # Introduction
