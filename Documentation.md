@@ -28,7 +28,7 @@ __GEOMOSAIC__ is a flexible metagenomic pipeline combining biological and geoche
 Current metagenomics workflows can exploit three different streams of analysis: read-based, assembly-based, binning-based. Read-based and/or assembly-based analysis are often neglected in favour of binning-driven inferences on the basis of their different reliability and sensitivity. However, the filtering steps involved in moving from reads to bins progressively reduce the potential amount of information, and thus the meaningfulness of the data obtained. There was, therefore, the need to create a metagenomic worflow that would combine these three different streams of analysis. Geomosaic was created to fit this purpose. It enables annotations to be performed on the three streams of analysis, and specially devised for the easy integration of the various programmes and packages required. This approach maximises the output of information gathered from raw data. 
 Even so, Gemosaic flexibility allows the user to complitely customize the analysis by choosing any stream of analysis, and to further tailor it with modules and packages. Thus, Geomosaic workflow is sewed for the user purposes.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ## Geomosaic Graph Structure
 
@@ -46,7 +46,7 @@ The full tree of dependencies among all modules is shown here.
 
 ![modules_DAG](images/modules_DAG.png)
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ## Integrated modules
 
@@ -127,7 +127,7 @@ __Binning-based__:
 
 However, if you know a module/package you would like to see integrated into Geomosaic, you can open an issue with all the information asking for this integration. At the moment, we accept only packages that can be installed from any Conda channel.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 # Installation
 This installation methodology is temporary. 
@@ -172,7 +172,7 @@ Install the geomosaic package in the python environment
 pip install .
 ```
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 # Commands
 
@@ -213,7 +213,7 @@ commands:
                         downstream analysis.
 ```
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ## `geomosaic setup`
 
@@ -293,7 +293,7 @@ The `setup` command has various optional arguments:
 
         __`NOTE 3: --nocopy parameter not allowed in NOTE 2 scenario`__: due to the need to `cat` all sample sequencing reads in one file, the `--nocopy` parameter is not allowed as it creates a symbolic link of the original sequencing file to the Geomosaic working directory. Indeed, `--nocopy` parameter can be used when there is a couple of file (R1 and R2) per sample.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### What to expect from this command
 After completing this command you should see:
@@ -304,7 +304,7 @@ After completing this command you should see:
 
 <img width="500" alt="geomosaic_setup_output" src="images/geomosaic_setup_output.png">
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic setup`
 Assuming my sequencing reads are in the folder termed `sequencing_mg_expedition2023` and my tabular file is called `sample_table_expedition2023.tsv`,
@@ -324,7 +324,7 @@ geomosaic setup -d sequencing_mg_expedition2023 \
 ```
 
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ## `geomosaic workflow`
 
@@ -404,7 +404,7 @@ After completing this command, Geomosaic generates three files in its working di
 
 It's all automated.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic workflow`
 
@@ -577,7 +577,7 @@ The resulting conceptual map of the modules should be as follow:
 
 <img alt="workflow" src="images/modules_DAG_workflow.png">
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 
 ## `geomosaic unit`
@@ -645,7 +645,7 @@ This command has two required and two optional arguments:
     - (`-t`) Threads to use (per sample)
     - (`-e`) This flag can be very useful if you have already used Geomosaic and downloaded and setup databases. For example, let's assume that in the following path `/mnt/storage/geomosaic_extdb` are already presents the following databases `kaiju_extdb`, `kraken2_extdb` and `checkm_extdb` (that were downloaded with Geomosaic), you can use this option as `-e /mnt/storage/geomosaic_extdb` . 
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### What to expect from this command
 After completing this command, Geomosaic generates three files in its working directory:
@@ -653,7 +653,7 @@ After completing this command, Geomosaic generates three files in its working di
 - `config_unit.yaml` - the config file for snakemake execution.
 - `Snakefile_extdb.smk` - Eventually, this file will be created by Geomosaic if the chosen module need an external data. Similarly to what described above for the `geomosaic workflow`, this file should be executed __before__ the `Snakefile_unit.smk`.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic unit`
 ```
@@ -684,7 +684,7 @@ Module: Pre processing with quality check
 Building DAG of jobs...
 ```
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ## `geomosaic prerun`
 This command is very easy. It is usefull to install the required conda environments to run your workflow/unit.
@@ -772,7 +772,7 @@ This command has both required and optional arguments. But as you can see it is 
 
 These options allows you to create a minimal draft for slurm script. However, it is strongly recommended to see the [Slurm Documentation](https://slurm.schedmd.com/documentation.html).
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic prerun` [SLURM Available]
 ```bash
@@ -822,7 +822,7 @@ The following scripts are created the same folder of the `gmsetup.yaml`:
 <img width="300" alt="slurm" src="images/slurm.png">
 
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic prerun` [GNU Parallel Available]
 ```bash
@@ -877,7 +877,7 @@ The following script are created the same folder of the `gmsetup.yaml`:
 
 <img width="300" alt="gnuparallel" src="images/gnuparallel.png">
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 
 ## `geomosaic gather`
@@ -933,7 +933,7 @@ This command has both required and optional arguments.
     - (`-p`) With this option, the user can specify as a comma separated list (without spaces) the packages of interest to create the gathering tables. Without any inputs, Geomosaic will execute gather for all the available packages.
     - (`-u`) This option is necessary if you want to execute the `gather` command taking into consideration the packages chosen in the `config_unit.yaml` file.
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
 
 ### Example usage `geomosaic gather`
 
@@ -948,4 +948,4 @@ Executing the gathering only for some packages and specifying the folder where t
 geomosaic gather -s gmsetup_exp2023.yaml -p kaiju,mifaser,coverm_genome -f /home/davide/geomosaic_test/
 ```
 
-<a href="#table-of-contents"> <div style="text-align: right"> [Back to index] </div> </a>
+[Back to index](#table-of-contents)
