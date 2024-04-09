@@ -251,11 +251,11 @@ Geomosaic pipeline has four main commands:
 - _gather_
     - This command is useful to gather all the results obtained from your workflow and create tables and data that are ready to use for downstream analysis.
 
-```bash
+```
 $ geomosaic --help
 ```
 
-```bash
+```
 usage: geomosaic [-h] {setup,workflow,unit,prerun,gather} ...
 
 Geomosaic: A flexible metagenomic pipeline combining read-based, assemblies and MAGs with downstream analysis
@@ -282,11 +282,11 @@ commands:
 
 This commands should be the first one to be executed as it sets up the Geomosaic working directory with the corresponding folder and sample names.
 
-```bash
+```
 geomosaic setup --help
 ```
 
-```bash
+```
 usage: geomosaic setup -d DIRECTORY -t SAMPLE_TABLE [-s SETUP_FILE] [-f {tsv,csv,excel}] [-w WORKING_DIR] [-n PROJECT_NAME] [--skip_wdir_checks] [--nocopy] [-h]
 
 DESCRIPTION: It creates the geomosaic working directory and the relative samples folders based on the provided sample table
@@ -306,7 +306,6 @@ Optional Arguments:
                         Path where geomosaic can create its working directory. Default: './geomosaic' (default: geomosaic)
   -n PROJECT_NAME, --project_name PROJECT_NAME
                         Name of the project (no-space) (default: Geomosaic_Workflow)
-  --skip_wdir_checks
   --nocopy              Suggested flag if the provided raw reads directory is an already backup of the original files. In this case, geomosaic will create only symbolic link of raw reads to its working
                         directory. Note: This flag cannot be used if there are multiple files for each R1 and R2 sample reads, as geomosaic will 'cat' them to a single file. (default: False)
 
@@ -372,12 +371,12 @@ After completing this command you should see:
 Assuming my sequencing reads are in the folder termed `sequencing_mg_expedition2023` and my tabular file is called `sample_table_expedition2023.tsv`,
 the `setup` command can be executed as follows
 
-```bash
+```
 geomosaic setup -d sequencing_mg_expedition2023 -t sample_table_expedition2023.tsv
 ```
 
 or providing optional parameters to add further information
-```bash
+```
 geomosaic setup -d sequencing_mg_expedition2023 \
                 -t sample_table_expedition2023.tsv \
                 -s gmsetup_exp2023.yaml \
@@ -392,11 +391,11 @@ geomosaic setup -d sequencing_mg_expedition2023 \
 
 After having successfully executed the `setup` command, Geomosaic is ready to create your desired workflow.
 
-```bash
+```
 geomosaic workflow --help
 ```
 
-```bash
+```
 usage: geomosaic workflow -s SETUP_FILE [-t THREADS] [-e EXTERNALDB_GMFOLDER] [-g] [-m MODULE] [-h]
 
 DESCRIPTION: It allows to choose the desired modules and the relative packages. Based on you choices, the command will create a Snakefile (in the geomosaic directory) with the chosen modules, the config file for snakemake, and a graph image to show the created workflow
@@ -645,11 +644,11 @@ The resulting conceptual map of the modules should be as follow:
 ## `geomosaic unit`
 It allows to choose and run just one module to execute an alternative package for that module. The command creates additional Snakefile and config file for the chosen modules in the geomosaic directory.
 
-```bash
+```
 geomosaic unit --help
 ```
 
-```bash
+```
 usage: geomosaic unit -s SETUP_FILE -m MODULE [-t THREADS] [-e EXTERNALDB_GMFOLDER] [-h]
 
 DESCRIPTION: It allows to choose and run just one module, for example to execute an alternative package for that module. The command create another Snakefile a config file (both in the geomosaic directory) with the chosen module
@@ -751,11 +750,11 @@ Building DAG of jobs...
 ## `geomosaic prerun`
 This command is very easy. It is usefull to install the required conda environments to run your workflow/unit.
 
-```bash
+```
 geomosaic prerun --help
 ```
 
-```bash
+```
 usage: geomosaic prerun -s SETUP_FILE --exec_type {slurm,gnu_parallel} [-u] [-t THREADS] [-f FOLDER_LOGS] [-l LIST_SAMPLE_OUTPUT] [-o OUTPUT_SCRIPT]
                         [-e EXTDB_OUTPUT_SCRIPT] [-m MEMORY] [-p PARTITION] [--mail_type {NONE,BEGIN,END,FAIL,REQUEUE,ALL}] [--mail_user MAIL_USER]
                         [-n N_JOBS] [-h]
@@ -787,6 +786,7 @@ Optional Arguments for BOTH SLURM and GNU PARALLEL:
                         Filename for the SLURM or GNU Parallel script to execute external db setup. As default it will be created as
                         slurm_extdb_geomosaic.sh or parallel_extdb_geomosaic.sh in the current directory (depending on the '--exec_type' option). (Available
                         for '--exec_type slurm' or '--exec_type gnu_parallel')
+  --noscript           Avoid creating scripts for SLURM or GNU Parallel. This option it is useful if you have already created those scripts                        
 
 Optional Arguments ONLY for SLURM Specification:
   -m MEMORY, --memory MEMORY
@@ -823,6 +823,7 @@ This command has both required and optional arguments. But as you can see it is 
     - (`-l`) Filename where to write the list of samples. Default: list_samples.txt created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-o`) Filename for the SLURM or GNU Parallel script. Default: slurm_geomosaic.sh or parallel_geomosaic.sh created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-e`) Filename for the SLURM or GNU Parallel script to execute external db setup. Default: slurm_extdb_geomosaic.sh or parallel_extdb_geomosaic.sh created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
+    - (`--noscript`) Avoid creating scripts for SLURM or GNU Parallel. This option is useful if you have already created those scripts
 - __OPTIONAL FOR SLURM EXECUTION__
     - (`-m`) Memory specification in GB for slurm job sbatch specification. (requires '--exec_type slurm' option)
     - (`-p`) Partition specification for slurm job in the cluster. (requires '--exec_type slurm' option)
@@ -837,11 +838,11 @@ These options allows you to create a minimal draft for slurm script. However, it
 [Back to index](#table-of-contents)
 
 ### Example usage `geomosaic prerun` [SLURM Available]
-```bash
+```
 geomosaic prerun -s gmsetup_exp2023.yaml --exec_type slurm -t 30 -m 250 -p test -f slurm_logs
 ```
 
-```bash
+```
 
 Geomosaic Process: Geomosaic will overwite the 'threads' value in the config file since it is idifferent.
 
@@ -887,11 +888,11 @@ The following scripts are created the same folder of the `gmsetup.yaml`:
 [Back to index](#table-of-contents)
 
 ### Example usage `geomosaic prerun` [GNU Parallel Available]
-```bash
+```
 geomosaic prerun -s gmsetup_exp2023.yaml --unit --exec_type gnu_parallel -t 9 -n 4 -f gnuparallel_logs
 ```
 
-```bash
+```
 
 Geomosaic Note: The following draft scripts for GNU Parallel execution were created (along with file containing the samples list):
 	- /geomosaic_test/parallel_geomosaic.sh
@@ -946,11 +947,11 @@ The following script are created the same folder of the `gmsetup.yaml`:
 
 This is an optional command that allows to create table `[obs x samples]` based on the obtained results of the executed workflows. It is avalaible only for some specific packages
 
-```bash
+```
 geomosaic gather --help
 ```
 
-```bash
+```
 usage: geomosaic gather -s SETUP_FILE [-f GATHER_FOLDER] [-p PACKAGES] [-u] [-h]
 
 DESCRIPTION: This command is useful to gather all the results obtained from your workflow and create tables and data that are ready to use for downstream analysis.
@@ -1000,13 +1001,13 @@ This command has both required and optional arguments.
 ### Example usage `geomosaic gather`
 
 Executing the gathering for all the available packages
-```bash
+```
 geomosaic gather -s gmsetup_exp2023.yaml
 ```
 
 Executing the gathering only for some packages and specifying the folder where to create the gather directory
 
-```bash
+```
 geomosaic gather -s gmsetup_exp2023.yaml -p kaiju,mifaser,coverm_genome -f /home/davide/geomosaic_test/
 ```
 
