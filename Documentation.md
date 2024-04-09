@@ -51,60 +51,123 @@ The full tree of dependencies among all modules is shown here.
 
 To summarise, the dependency tree has to be considered when ignoring specific modules, as they may inadvertently block other modules in the current or the next stream of analysis.
 
-__Read-based__:
-- Pre-processing
-    - fastp
-    - trimmomatic
-    - trim-galore
-- Functional annotation
-    - mi-faser
-- Taxonomic annotation
-    - Kaiju
-    - metaphlan
-
-__Assembly-based__:
-- Assembly
-    - metaSpades
-    - megahit
-- Assembly Qualitìy Check
-    - quast
-- Assembly Read-mapping 
-    - Bowtie2
-    - BBmap
-- Assembly Coverage
-    - Coverm (Contig)
-- ORF prediction
-    - prodigal
-- Assembly HMM annotation
-    - HMMsearch
-- Functional Annotation:
-    - eggNOG - Mapper
-- Taxonomic Annotation
-    - Kraken2
-- Domain Annotation
-    - reCOGnizer
-
-__Binning-based__:
-- Binning
-    - Multi-binners (CONCOCT + MAXBIN2 + METABAT2)
-- Binning de-replication
-    - DAS Tool
-- Binning Quality Assessment
-    - CheckM
-- MAGs Retrieval
-    - MAGs
-- MAGs Taxonomic Annotation
-    - GTDBTK
-- MAGs Functional Annotation
-    - DRAM
-- MAGs ORF prediction
-    - Prodigal
-- MAGs Domain annotation
-    - reCOGnizer
-- MAGs Coverage
-    - CoverM Genome
-- MAGs HMM Annotation
-    - HMMsearch on MAGs
+<table>
+    <thead>
+        <tr>
+            <th>Stream-level</th>
+            <th>Modules</th>
+            <th>Packages</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=6>Read-based</td>
+            <td rowspan=3>Pre-processing</td>
+            <td>fastp</td>
+        </tr>
+        <tr>
+            <td>trimgalore</td>
+        </tr>
+        <tr>
+            <td>trimmomatic</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Functional Annotation</td>
+            <td>mi-faser</td>
+        </tr>
+        <tr>
+            <td rowspan=2>Taxonomic Annotation</td>
+            <td>Kaiju</td>
+        </tr>
+        <tr>
+            <td>MetaPhlAn</td>
+        </tr>
+        <tr>
+            <td rowspan=11>Assembly-based</td>
+            <td rowspan=2>Assembly</td>
+            <td>metaSPAdes</td>
+        </tr>
+        <tr>
+            <td>MEGAHIT</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Assembly Quality Check</td>
+            <td>quast</td>
+        </tr>
+        <tr>
+            <td rowspan=2>Read Mapping</td>
+            <td>Bowtie2</td>
+        </tr>
+        <tr>
+            <td>BBMap</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Read Coverage</td>
+            <td>CoverM (Contigs)</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Taxonomic Annotation</td>
+            <td>Kraken 2</td>
+        </tr>
+        <tr>
+            <td rowspan=1>ORF Prediction</td>
+            <td>Prodigal</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Domain annotation</td>
+            <td>reCOGnizer</td>
+        </tr>
+        <tr>
+            <td rowspan=1>HMM Annotation</td>
+            <td>HMMsearch</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Functional Annotation</td>
+            <td>eggNOG-mapper</td>
+        </tr>
+        <tr>
+            <td rowspan=10>Binning-based</td>
+            <td rowspan=1>Binning</td>
+            <td>Multi-Binners (CONCOCT + MaxBin2 + Metabat2)</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Binning De-replication</td>
+            <td>DAS Tool</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Binning Quality Assessment</td>
+            <td>CheckM</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs Retrieval</td>
+            <td>MAGs Retrieval</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs Functional Annotation</td>
+            <td>DRAM</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs Taxonomic Annotation</td>
+            <td>GTDB-Tk</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs ORF Prediction</td>
+            <td>Prodigal</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs Domain Annotation</td>
+            <td>reCOGnizer</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs Coverage</td>
+            <td>CoverM (Genome)</td>
+        </tr>
+        <tr>
+            <td rowspan=1>MAGs HMM annotation</td>
+            <td>HHMsearch</td>
+        </tr>
+    </tbody>
+</table>
 
 
 #### Modules that could be integrated in future
@@ -117,6 +180,7 @@ __Read-based__:
 __Assembly-based__:
 - Functional Annotation:
     - Bakta
+    - Prokka
 - Taxonomic Annotation
     - cat/bat
 
@@ -285,9 +349,8 @@ The `setup` command has various optional arguments:
 - __OPTIONAL__
     - (`-s`) The output name for the setup file of Geomosaic. Default: `gmsetup.yaml` (in the current directory).
     - (`-f`) With this option you can specify the format separated value of the table provided with the flag `-t`.
-    - (`-w`) Path to create the working directory in. Default: `geomosaic` folder created in the current directory.
+    - (`-w`) The Geomosaic working directory to create for its execution. Default: `geomosaic` folder created in the current directory.
     - (`-n`) A project name can be specified with this parameter. It is recommended to use a name without any space.
-    - (`--skip_wdir_checks`)  ...implementation is still under evaluation
     - (`--nocopy`) This parameter can be useful if the directory specified in the argument `-d` already contains a backup of the original files.
 
         __`NOTE 3: --nocopy parameter not allowed in NOTE 2 scenario`__: due to the need to `cat` all sample sequencing reads in one file, the `--nocopy` parameter is not allowed as it creates a symbolic link of the original sequencing file to the Geomosaic working directory. Indeed, `--nocopy` parameter can be used when there is a couple of file (R1 and R2) per sample.
@@ -504,7 +567,7 @@ this input must be a integer value corresponding to the choice. Typing `0` will 
 <img alt="no_orfprediction_genecoverage" src="images/_assembly_based_2.png">
 
 
-__*IMPORTANT*__: Since that the module `assembly_coverage` is ignored, the module `gene_coverage` is skipped as it depends upon `assembly_coverage`.
+__*IMPORTANT*__: Since that the module `assembly_coverage` is ignored, the module `assembly_hmm_annotation` is skipped as it depends upon `assembly_coverage`.
 
 
 At this point Geomosaic continues asking for modules
