@@ -128,7 +128,7 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
         <tr>
             <td rowspan=10>Binning-based</td>
             <td rowspan=1>Binning</td>
-            <td>Multi-Binners (CONCOCT + MaxBin2 + Metabat2)</td>
+            <td>Multi-Binners (Metabat2 + MaxBin2 + SemiBin2)</td>
         </tr>
         <tr>
             <td rowspan=1>Binning De-replication</td>
@@ -574,7 +574,7 @@ At this point Geomosaic continues asking for modules
 ```
 [BINNING] - Module: Binning
 0) -- Ignore this module (and all successors) --
-1) MaxBin2 + MetaBat2 + Concoct
+1) MaxBin2 + MetaBat2 + SemiBin2
 1
 
 [BINNING_DEREP] - Module: Binning Deeplication [Binning-based]
