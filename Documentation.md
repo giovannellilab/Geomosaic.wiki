@@ -61,7 +61,7 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
     </thead>
     <tbody>
         <tr>
-            <td rowspan=6>Read-based</td>
+            <td rowspan=7>Read-based</td>
             <td rowspan=3>Pre-processing</td>
             <td>fastp</td>
         </tr>
@@ -70,6 +70,10 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
         </tr>
         <tr>
             <td>trimmomatic</td>
+        </tr>
+        <tr>
+            <td rowspan=1>Reads QC</td>
+            <td>fastqc + reads count</td>
         </tr>
         <tr>
             <td rowspan=1>Functional Annotation</td>
@@ -83,7 +87,7 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
             <td>MetaPhlAn</td>
         </tr>
         <tr>
-            <td rowspan=11>Assembly-based</td>
+            <td rowspan=14>Assembly-based</td>
             <td rowspan=2>Assembly</td>
             <td>metaSPAdes</td>
         </tr>
@@ -95,11 +99,17 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
             <td>quast</td>
         </tr>
         <tr>
-            <td rowspan=2>Read Mapping</td>
+            <td rowspan=4>Read Mapping</td>
             <td>Bowtie2</td>
         </tr>
         <tr>
+            <td>Bowtie2 - Output withou umapped reads</td>
+        </tr>
+        <tr>
             <td>BBMap</td>
+        </tr>
+        <tr>
+            <td>BBMap - Output withou umapped reads</td>
         </tr>
         <tr>
             <td rowspan=1>Read Coverage</td>
@@ -122,11 +132,14 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
             <td>HMMsearch</td>
         </tr>
         <tr>
-            <td rowspan=1>Functional Annotation</td>
+            <td rowspan=2>Functional Annotation</td>
             <td>eggNOG-mapper</td>
         </tr>
         <tr>
-            <td rowspan=10>Binning-based</td>
+            <td>KOfam Scan</td>
+        </tr>
+        <tr>
+            <td rowspan=11>Binning-based</td>
             <td rowspan=1>Binning</td>
             <td>Multi-Binners (Metabat2 + MaxBin2 + SemiBin2)</td>
         </tr>
@@ -143,7 +156,7 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
             <td>MAGs Retrieval</td>
         </tr>
         <tr>
-            <td rowspan=1>MAGs Functional Annotation</td>
+            <td rowspan=1>MAGs Metabolism Annotation</td>
             <td>DRAM</td>
         </tr>
         <tr>
@@ -157,6 +170,10 @@ To summarise, the dependency tree has to be considered when ignoring specific mo
         <tr>
             <td rowspan=1>MAGs Domain Annotation</td>
             <td>reCOGnizer</td>
+        </tr>
+         <tr>
+            <td rowspan=1>MAGs Functional Annotation</td>
+            <td>KOfam Scans</td>
         </tr>
         <tr>
             <td rowspan=1>MAGs Coverage</td>
@@ -184,9 +201,6 @@ __Assembly-based__:
 - Taxonomic Annotation
     - cat/bat
 
-__Binning-based__:
-- MAGs Functional Annotation
-    - KOfam Scan
 
 However, if you know a module/package you would like to see integrated into Geomosaic, you can open an issue with all the information asking for this integration. At the moment, we accept only packages that can be installed from any Conda channel.
 
@@ -256,12 +270,13 @@ $ geomosaic --help
 ```
 
 ```
-usage: geomosaic [-h] {setup,workflow,unit,prerun,gather} ...
+usage: geomosaic [-h] [-v] {setup,workflow,unit,prerun,gather} ...
 
 Geomosaic: A flexible metagenomic pipeline combining read-based, assemblies and MAGs with downstream analysis
 
 options:
   -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
 
 commands:
   {setup,workflow,unit,prerun,gather}
@@ -287,7 +302,8 @@ geomosaic setup --help
 ```
 
 ```
-usage: geomosaic setup -d DIRECTORY -t SAMPLE_TABLE [-s SETUP_FILE] [-f {tsv,csv,excel}] [-w WORKING_DIR] [-n PROJECT_NAME] [--skip_wdir_checks] [--nocopy] [-h]
+usage: geomosaic setup -d DIRECTORY -t SAMPLE_TABLE [-s SETUP_FILE] [-c CONDAENV_GMFOLDER] [-e EXTERNALDB_GMFOLDER] [-f {tsv,csv,excel}] [-w WORKING_DIR]
+                       [-n PROJECT_NAME] [--move_and_rename] [--skip_checks] [-h]
 
 DESCRIPTION: It creates the geomosaic working directory and the relative samples folders based on the provided sample table
 
@@ -299,15 +315,28 @@ Required Arguments:
 
 Optional Arguments:
   -s SETUP_FILE, --setup_file SETUP_FILE
-                        Output name for the geomosaic setup file (yaml extension). This file is necessary for the < geomosaic workflow > command. (default: gmsetup.yaml)
+                        Output name for the geomosaic setup file (yaml extension). This file is necessary for the < geomosaic workflow > command. (default:
+                        gmsetup.yaml)
+  -c CONDAENV_GMFOLDER, --condaenv_gmfolder CONDAENV_GMFOLDER
+                        This option allows to provide a path folder in which geomosaic is going to install all the conda environments of your workflow. This
+                        option is very useful if you want to execute Geomosaic for different set of reads, as here you can provide the same folder and
+                        prevent multiple installation of the same conda environments. (default: None)
+  -e EXTERNALDB_GMFOLDER, --externaldb_gmfolder EXTERNALDB_GMFOLDER
+                        This option allows to provide a path folder in which geomosaic is going to download all the external databases used by the packages
+                        of your workflow. This option is very useful if you want to execute Geomosaic for different set of reads, as here you can provide
+                        the same folder and prevent multiple donwload of the same external databases. (default: None)
   -f {tsv,csv,excel}, --format_table {tsv,csv,excel}
                         Format of the provided table. Allowed: tsv, csv, excel (default: tsv)
   -w WORKING_DIR, --working_dir WORKING_DIR
-                        Path where geomosaic can create its working directory. Default: './geomosaic' (default: geomosaic)
+                        The Geomosaic working directory to create for its execution. Default: 'geomosaic' folder created in the current directory (default:
+                        geomosaic)
   -n PROJECT_NAME, --project_name PROJECT_NAME
-                        Name of the project (no-space) (default: Geomosaic_Workflow)
-  --nocopy              Suggested flag if the provided raw reads directory is an already backup of the original files. In this case, geomosaic will create only symbolic link of raw reads to its working
-                        directory. Note: This flag cannot be used if there are multiple files for each R1 and R2 sample reads, as geomosaic will 'cat' them to a single file. (default: False)
+                        Name of the project. The first 8 Characters will be used for SLURM job name (default: Geomosaic_Workflow)
+  --move_and_rename     Suggested flag if the provided raw reads directory is an already backup of the original files. In this case, geomosaic will create
+                        only symbolic link of raw reads to its working directory. Note: This flag cannot be used if there are multiple files for each R1 and
+                        R2 sample reads, as geomosaic will 'cat' them to a single file. (default: False)
+  --skip_checks         If you are sure that every file is in its correct location and the sample names are filled correcyly, you can skip checks with this
+                        flags. However we do not suggest to use it. (default: False)
 
 Help Arguments:
   -h, --help            show this help message and exit
@@ -327,7 +356,7 @@ Help Arguments:
         | S3_L001_R1_fastq.gz |  S3_L001_R2_fastq.gz | sample3|
         | ... |  ... | ... |
 
-        __`NOTE 1: Sample name with no spaces`__: the values on the `sample` column should __*not*__ present any space as it increases the folder organization complexity. However, Geomosaic will perform a check (assertion) and possibly print an Error message describing the line that containes the space.
+        __`NOTE 1: Sample and reads name with no spaces`__: the values on the `sample` column (but also on the `r1` and `r2` columns) should __*not*__ present any space as it increases the folder organization complexity. However, Geomosaic will perform a check (assertion) and possibly print an Error message describing the line that containes the space.
 
         __`NOTE 2: Different lines with the same sample name are allowed`__: sequencing data are often splitted for a single sample. In this case, is it quite common to `cat` them all in one file; this is performed for both R1 (read R1) and R2 (read R2). Geomosaic allows the same sample name in multiple lines of the provided table, as it will `cat` all the reads R1 in one file R1 and all the reads R2 in one file R2. This case is also presented in the example table above (line 2,3 and 3, 4).
 
@@ -347,18 +376,21 @@ Help Arguments:
 The `setup` command has various optional arguments:
 - __OPTIONAL__
     - (`-s`) The output name for the setup file of Geomosaic. Default: `gmsetup.yaml` (in the current directory).
+    - (`-c`) This option is very useful if you are going to run geomosaic for different set of rawreads. By specifyin this folder, geomosaic will not reinstall all the conda environments. here you can provide the same folder and prevent multiple installation of the same conda environments. If not specified geomosaic will create a folder called `gm_conda_envs` inside the directory provided by the `-w` option.
+    - (`-e`) Similarly to the `-c` parameter, This option is very useful if you are going to run geomosaic for different set of rawreads. By specifyin this folder, geomosaic can use already downloaded external databases. If not specified geomosaic will create a folder called `gm_external_db` inside the directory provided by the `-w` option.
+        - For example, let's assume that in the following path `/mnt/storage/geomosaic_extdb` are already presents the following databases `kaiju_extdb`, `kraken2_extdb` and `checkm_extdb` (that were downloaded with Geomosaic), you can use this option as `-e /mnt/storage/geomosaic_extdb` . 
     - (`-f`) With this option you can specify the format separated value of the table provided with the flag `-t`.
     - (`-w`) The Geomosaic working directory to create for its execution. Default: `geomosaic` folder created in the current directory.
     - (`-n`) A project name can be specified with this parameter. It is recommended to use a name without any space.
-    - (`--nocopy`) This parameter can be useful if the directory specified in the argument `-d` already contains a backup of the original files.
+    - (`--move_and_rename`) You can use this option to directly move the reads file from the directory specified in `-d` parameter instead of creating another copy.
 
-        __`NOTE 3: --nocopy parameter not allowed in NOTE 2 scenario`__: due to the need to `cat` all sample sequencing reads in one file, the `--nocopy` parameter is not allowed as it creates a symbolic link of the original sequencing file to the Geomosaic working directory. Indeed, `--nocopy` parameter can be used when there is a couple of file (R1 and R2) per sample.
+        __`NOTE 3: --move_and_rename parameter not allowed in NOTE 2 scenario`__: due to the need to `cat` all sample sequencing reads in one file, the `--move_and_rename` parameter is not allowed in the `NOTE 2` scenario. Indeed, `--move_and_rename` parameter can be used when there is a single file for both R1 and R2 sequencing reads.
 
 [Back to index](#table-of-contents)
 
 ### What to expect from this command
 After completing this command you should see:
-- a geomosaic setup file, by default called `gmsetup.yaml`
+- a geomosaic setup file, by default called `gmsetup.yaml` that contains some essential information for the next commands. Do not modify this file.
 - and the working directory for geomosaic (eventually provided with the option `-w`) which stores a directory for each of the user unique samples. Each sample folder contains containing two files: 
     - `R1.fastq.gz`
     - `R2.fastq.gz`
@@ -381,7 +413,8 @@ geomosaic setup -d sequencing_mg_expedition2023 \
                 -t sample_table_expedition2023.tsv \
                 -s gmsetup_exp2023.yaml \
                 -w ./geomosaic_exp2023 \
-                -n "Geomosaic EXP2023"
+                -n "Geomosaic EXP2023" \
+                --move_and_rename
 ```
 
 
@@ -396,31 +429,33 @@ geomosaic workflow --help
 ```
 
 ```
-usage: geomosaic workflow -s SETUP_FILE [-t THREADS] [-e EXTERNALDB_GMFOLDER] [-g] [-m MODULE] [-h]
+usage: geomosaic workflow -s SETUP_FILE [-t THREADS] [-p {just_mags,glab,None}] [-m MODULE] [-h]
 
 DESCRIPTION: It allows to choose the desired modules and the relative packages. Based on you choices, the command will create a Snakefile (in the geomosaic directory) with the chosen modules, the config file for snakemake, and a graph image to show the created workflow
 
 Required Arguments:
   -s SETUP_FILE, --setup_file SETUP_FILE
-                        Geomosaic setup file created from the 'geomosaic setup ...' command.
+                        Geomosaic setup file created from the geomosaic setup ... command.
 
 Optional Arguments:
   -t THREADS, --threads THREADS
                         Threads to use (per sample).
-  -e EXTERNALDB_GMFOLDER, --externaldb_gmfolder EXTERNALDB_GMFOLDER
-                        If you have already downloaded and setup databases with geomosaic, here you can specify the path folder.
-  -g, --glab            Execute the default Giovannelli's Lab pipeline of Geomosaic.
+  -p {just_mags,glab,None}, --pipeline {just_mags,glab,None}
+                        Execute a default Giovannelli's Lab pipeline of Geomosaic (Completeness 50, Contamination 10). The pipeline 'glab' is a full
+                        pipeline without the two modules on HMM annotation (assemby and mags). The pipeline 'just_mags' is a minimal set of modules to
+                        retrieve MAGs without any annotation (Completeness: 50, Contamination: 10).
   -m MODULE, --module_start MODULE
                         Module where to start creating the workflow (Default: pre_processing)
 
 Available Modules:
   
   - pre_processing - Module: Pre processing with quality check
+  - reads_qc - Module: Quality check (and/or Reads Count) of the reads after Pre-Processing
   - func_classification_rb - Module: Functional classification [Read-based]
   - tax_classification_rb - Module: Taxonomic classification [Read-based]
   - assembly - Module: Assembly
-  - assembly_qc - Module: Assembly evaluation with metrics [Assembly-based]
-  - assembly_readmapping - Module: Assembly evaluation by read mapping [Assembly-based]
+  - assembly_qc - Module: Assembly quality evaluation with metrics [Assembly-based]
+  - assembly_readmapping - Module: Read mapping the processed reads to the Assembly [Assembly-based]
   - assembly_coverage - Module: Assembly coverage computation [Assembly-based]
   - assembly_tax_annotation - Module: Taxonomic Annotation on Assembly [Assembly-based]
   - orf_prediction - Module: perform ORF prediction [Assembly-based]
@@ -431,10 +466,11 @@ Available Modules:
   - binning_derep - Module: Binning Deeplication [Binning-based]
   - binning_qa - Module: Binning Quality Evaluation [Binning-based]
   - mags_retrieval - Module: get MAGs based on Contamination and Completeness threshold [Binning-based]
-  - mags_func_annotation - Module: Perform annotation of filtered MAGs [Binning-based]
+  - mags_metabolism_annotation - Module: Perform annotation of metabolism on filtered MAGs [Binning-based]
   - mags_tax_annotation - Module: Perform taxonomic annotation of filtered MAGs [Binning-based]
   - mags_orf_prediction - Module: perform ORF prediction for each retrieved MAG [Binning-based]
   - mags_domain_annotation - Module: perform domain-based annotation for each retrieved MAG [Binning-based]
+  - mags_func_annotation - Module: perform functional annotation on ORF retrieved from filtered MAGs [Binning-based]
   - mags_coverage - Module: Computing read coverage for each retrieved MAG [Binning-based]
   - mags_hmm_annotation - Module: tracking coverage for genes of interest through HMM models on MAGs [Binning-based]
 
@@ -448,12 +484,9 @@ This command has both one required and different optional arguments:
 - __REQUIRED__
     - (`-s`) Specifiy the name of the Geomosaic config file, obtained with the `setup` command.
 - __OPTIONAL__
-    - (`-g`) With this flag, Geomosaic will create the default pipeline of the Giovannelli's lab. In this case, the `workflow` command does not allow the user to choose the modules and the corresponding packages, and it rathers runs a built-in workflow.
+    - (`-p <pipeline>`) With this flag, User can choose already pre-defined workflows. Currently, two pipeline are integrated: `glab` which contains most of the annotation in all the streams level, `just_mags` which concern to run the minimal modules to obtain the mags. Both pipeline are now though to run with `completeness` and `contamination` 50 and 10 respectively.
     - (`-m`) Module where to start creating the workflow (Default: pre_processing)
     - (`-t`) Threads to use (per sample)
-    - (`-e`) This flag can be very useful if you have already used Geomosaic and downloaded and setup databases. 
-    
-        For example, let's assume that in the following path `/mnt/storage/geomosaic_extdb` are already presents the following databases `kaiju_extdb`, `kraken2_extdb` and `checkm_extdb` (that were downloaded with Geomosaic), you can use this option as `-e /mnt/storage/geomosaic_extdb` . 
 
 ### What to expect from this command
 After completing this command, Geomosaic generates three files in its working directory:
@@ -469,11 +502,12 @@ It's all automated.
 
 ### Example usage `geomosaic workflow`
 
+**`IMPORTANT:` the following images may not refer to the modules that are integrated in the current version of Geomosaic. However, these images are very useful to understand how it works the creation of the workflow.** 
+
 By executing this command, Geomosaic starts loading the provided config file, and then it asks for the desired package to be used for each module.
 It is important to considered the above mentioned dependencies among the modules:
 
 ![workflow_empty](images/modules_DAG_white.png)
-
 
 
 ```
@@ -649,30 +683,29 @@ geomosaic unit --help
 ```
 
 ```
-usage: geomosaic unit -s SETUP_FILE -m MODULE [-t THREADS] [-e EXTERNALDB_GMFOLDER] [-h]
+usage: geomosaic unit -s SETUP_FILE -m MODULE [-t THREADS] [-h]
 
 DESCRIPTION: It allows to choose and run just one module, for example to execute an alternative package for that module. The command create another Snakefile a config file (both in the geomosaic directory) with the chosen module
 
 Required Arguments:
   -s SETUP_FILE, --setup_file SETUP_FILE
-                        Geomosaic setup file created from the 'geomosaic setup ...' command.
+                        Geomosaic setup file created from the geomosaic setup ... command.
   -m MODULE, --module MODULE
                         Modules to execute.
 
 Optional Arguments:
   -t THREADS, --threads THREADS
                         Threads to use (per sample).
-  -e EXTERNALDB_GMFOLDER, --externaldb_gmfolder EXTERNALDB_GMFOLDER
-                        If you have already downloaded and setup databases with geomosaic, here you can specify the path folder.
 
 Available Modules:
   
   - pre_processing - Module: Pre processing with quality check
+  - reads_qc - Module: Quality check (and/or Reads Count) of the reads after Pre-Processing
   - func_classification_rb - Module: Functional classification [Read-based]
   - tax_classification_rb - Module: Taxonomic classification [Read-based]
   - assembly - Module: Assembly
-  - assembly_qc - Module: Assembly evaluation with metrics [Assembly-based]
-  - assembly_readmapping - Module: Assembly evaluation by read mapping [Assembly-based]
+  - assembly_qc - Module: Assembly quality evaluation with metrics [Assembly-based]
+  - assembly_readmapping - Module: Read mapping the processed reads to the Assembly [Assembly-based]
   - assembly_coverage - Module: Assembly coverage computation [Assembly-based]
   - assembly_tax_annotation - Module: Taxonomic Annotation on Assembly [Assembly-based]
   - orf_prediction - Module: perform ORF prediction [Assembly-based]
@@ -683,17 +716,16 @@ Available Modules:
   - binning_derep - Module: Binning Deeplication [Binning-based]
   - binning_qa - Module: Binning Quality Evaluation [Binning-based]
   - mags_retrieval - Module: get MAGs based on Contamination and Completeness threshold [Binning-based]
-  - mags_func_annotation - Module: Perform annotation of filtered MAGs [Binning-based]
+  - mags_metabolism_annotation - Module: Perform annotation of metabolism on filtered MAGs [Binning-based]
   - mags_tax_annotation - Module: Perform taxonomic annotation of filtered MAGs [Binning-based]
   - mags_orf_prediction - Module: perform ORF prediction for each retrieved MAG [Binning-based]
   - mags_domain_annotation - Module: perform domain-based annotation for each retrieved MAG [Binning-based]
+  - mags_func_annotation - Module: perform functional annotation on ORF retrieved from filtered MAGs [Binning-based]
   - mags_coverage - Module: Computing read coverage for each retrieved MAG [Binning-based]
   - mags_hmm_annotation - Module: tracking coverage for genes of interest through HMM models on MAGs [Binning-based]
 
-
 Help Arguments:
   -h, --help            show this help message and exit
-
 
 ```
 
@@ -704,7 +736,7 @@ This command has two required and two optional arguments:
 
 - __OPTIONAL__
     - (`-t`) Threads to use (per sample)
-    - (`-e`) This flag can be very useful if you have already used Geomosaic and downloaded and setup databases. For example, let's assume that in the following path `/mnt/storage/geomosaic_extdb` are already presents the following databases `kaiju_extdb`, `kraken2_extdb` and `checkm_extdb` (that were downloaded with Geomosaic), you can use this option as `-e /mnt/storage/geomosaic_extdb` . 
+
 
 [Back to index](#table-of-contents)
 
@@ -717,10 +749,15 @@ After completing this command, Geomosaic generates three files in its working di
 [Back to index](#table-of-contents)
 
 ### Example usage `geomosaic unit`
+
+**`IMPORTANT:` the following images may not refer to the modules that are integrated in the current version of Geomosaic. However, these images are very useful to understand how it works the creation of the single unit module.** 
+
 ```
-geomosaic unit -s gmsetup_exp2023.yaml -m assembly
+geomosaic unit -s gmsetup_exp2023.yaml -m assembly -t 20
 ```
+
 After executing this command, geomosaic will ask you for the desired package and then for the dependencies that have been run (which is not executed)
+
 ```
 Geomosaic Process: Loading variables from Geomosaic setup file... 
 --> OK <--
@@ -756,8 +793,8 @@ geomosaic prerun --help
 
 ```
 usage: geomosaic prerun -s SETUP_FILE --exec_type {slurm,gnu_parallel} [-u] [-t THREADS] [-f FOLDER_LOGS] [-l LIST_SAMPLE_OUTPUT] [-o OUTPUT_SCRIPT]
-                        [-e EXTDB_OUTPUT_SCRIPT] [-m MEMORY] [-p PARTITION] [--mail_type {NONE,BEGIN,END,FAIL,REQUEUE,ALL}] [--mail_user MAIL_USER]
-                        [-n N_JOBS] [-h]
+                        [-e EXTDB_OUTPUT_SCRIPT] [--noscript] [--ignore_samples IGNORE_SAMPLES] [-m MEMORY] [-p PARTITION]
+                        [--mail_type {NONE,BEGIN,END,FAIL,REQUEUE,ALL}] [--mail_user MAIL_USER] [-n N_JOBS] [-h]
 
 DESCRIPTION: This command is usefull to install the required conda environments of your workflow/unit and create required scripts to execute Geomosaic on a cluster using SLURM
 
@@ -772,7 +809,8 @@ Optional Arguments for BOTH SLURM and GNU PARALLEL:
   -u, --unit            Install the conda environment of your geomosaic unit.
   -t THREADS, --threads THREADS
                         Threads to use (per sample). This value will override the one specified in the workflow/unit (config file) and thus will replace
-                        threads value in the config file. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
+                        threads value in the config file. Default is None, means that is not going to be replace (Available for '--exec_type slurm' or '--
+                        exec_type gnu_parallel')
   -f FOLDER_LOGS, --folder_logs FOLDER_LOGS
                         Folder for logs files. Default value is None means that slurm logs are saved in your current directory. However we suggest you to
                         specify it and if it does not exists, Geomosaic will create it. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
@@ -786,7 +824,9 @@ Optional Arguments for BOTH SLURM and GNU PARALLEL:
                         Filename for the SLURM or GNU Parallel script to execute external db setup. As default it will be created as
                         slurm_extdb_geomosaic.sh or parallel_extdb_geomosaic.sh in the current directory (depending on the '--exec_type' option). (Available
                         for '--exec_type slurm' or '--exec_type gnu_parallel')
-  --noscript           Avoid creating scripts for SLURM or GNU Parallel. This option it is useful if you have already created those scripts                        
+  --noscript            Avoid creating scripts for SLURM or GNU Parallel. This option is useful if you have already created those scripts
+  --ignore_samples IGNORE_SAMPLES
+                        a comma separated list of Samples to ignore (no spaces). Example: --packages sample1,sample2 .
 
 Optional Arguments ONLY for SLURM Specification:
   -m MEMORY, --memory MEMORY
@@ -801,32 +841,39 @@ Optional Arguments ONLY for SLURM Specification:
 
 Optional Arguments for GNU Parallel:
   -n N_JOBS, --n_jobs N_JOBS
-                        Number of jobs to execute in parallel using GNU Parallel. More details on the Geomosaic Documentation. This option is available only
-                        for '--exec_type gnu_parallel'.
+                        Number of jobs to execute in parallel using GNU Parallel. More details on the Geomosaic Documentation. (requires '--exec_type
+                        gnu_parallel' option).
 
 Help Arguments:
   -h, --help            show this help message and exit
+
 ```
 
 This command has both required and optional arguments. But as you can see it is very simple.
 
 - __REQUIRED__
     - (`-s`) Specifiy the name of the Geomosaic config file, obtained with the `setup` command.
+        - **IMPORTANT**: the file specified here should contain the path of the `gm_conda_envs`, so if in this path the conda environment were already installed, geomosaic (and in particular snakemake) can recognize it avoid multiple installation.
+
     - (`--exec_type`) Use this option to specify how do you want execute Geomosaic. If SLURM is available on your cluster we suggest to use `--exec_type slurm`, otherwise GNU Parallel will be used (`--exec_type gnu_parallel`). 
         - If you want to use Geomosaic on your personal computer GNU Parallel can be a good option. In this case, you should set the number of jobs to execute in parallel taking into account the number of cpus that you can use. For instance, if 36 cores are available you may want to set `n_jobs_in_parallel=4` and `threads_per_job=9` in script created from `geomosaic prerun ...`. This allows you to perform the Geomosaic pipeline for 4 samples in parallel at the same time, using 9 cpus each. 
         
         __However__, it is important to note that, while SLURM has an internal handles of resources such as Memory (RAM), Time or CPUs, GNU Parallel (to our knowledge) cannot perform this type of management, so __be sure__ that your available memory is enough to execute your your modules, for this number of samples at the same time.
+
+        - **IMPORTANT**: be sure that if you are going to use `--exec_type` you also specify at least the options `-m`and `-p` (if are required from your cluster).
+
 - __OPTIONAL Arguments for BOTH SLURM and GNU PARALLEL__
     - (`-u`) This option is necessary if you want to install the conda environment required to run your unit.
-    - (`-t`) Threads to use (per sample). This value will override the one specified in the workflow/unit (config file) and thus will replace threads value in the config file. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
+    - (`-t`) If specified this value will override the one specified in the workflow/unit (config file) and thus will replace threads value in the config file. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-f`) Here you can specify a folder for logs files. Default is None, but we suggest you to specify it and if it does not exists, Geomosaic will create it. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-l`) Filename where to write the list of samples. Default: list_samples.txt created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-o`) Filename for the SLURM or GNU Parallel script. Default: slurm_geomosaic.sh or parallel_geomosaic.sh created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`-e`) Filename for the SLURM or GNU Parallel script to execute external db setup. Default: slurm_extdb_geomosaic.sh or parallel_extdb_geomosaic.sh created in the current directory. (Available for '--exec_type slurm' or '--exec_type gnu_parallel')
     - (`--noscript`) Avoid creating scripts for SLURM or GNU Parallel. This option is useful if you have already created those scripts
+    - (`--ignore_samples <IGNORE_SAMPLES>`) a comma separated list of Samples to ignore (no spaces). This option is useful for example when no assembly was succefully retrieved. By providing these samples as comma separated (with no spaces) geomosaic will create the next slurm script and the list of samples ignoring the ones that are provided in this option
 - __OPTIONAL FOR SLURM EXECUTION__
     - (`-m`) Memory specification in GB for slurm job sbatch specification. (requires '--exec_type slurm' option)
-    - (`-p`) Partition specification for slurm job in the cluster. (requires '--exec_type slurm' option)
+    - (`-p`) Partition specification for slurm job in the cluster. (requires '--exec_type slurm' option). Some HPC managements require to run certain jobs or parallel jobs in specific partition. With this option you can specify it.
     - (`--mail_type`) use this flag to specify the mail type for slurm event. Available values: NONE,BEGIN,END,FAIL,REQUEUE,ALL (requires '--exec_type slurm' option)
     - (`--mail_user`) Here you can specify your email of interest where to to receive slurm notification type specified in '--mail_type'. (requires '--exec_type slurm' option)
 - __OPTIONAL FOR GNU PARALLEL EXECUTION__
